@@ -56,6 +56,8 @@ Possui acesso restrito apenas às operações básicas de estoque (consulta e mo
 ### 3.1. Dashboard (Visão Geral)
 A primeira tela ao logar apresenta um resumo crítico do negócio:
 - **Indicadores Rápidos**: Total de produtos, alertas de estoque baixo, volume de movimentações e usuários ativos.
+- **Gráfico de Barras**: Visualização das entradas e saídas de estoque nos **últimos 7 dias**, permitindo identificar tendências de movimentação.
+- **Gráfico de Pizza**: Distribuição dos produtos cadastrados por **categoria**, facilitando a análise do mix de inventário.
 - **Movimentações Recentes**: Lista cronológica das últimas 5 ações de estoque.
 - **Alertas de Reposição**: Lista prioritária de produtos que atingiram o nível mínimo de segurança.
 
@@ -94,6 +96,7 @@ Segurança e rastreabilidade:
 
 ## 4. Dicas de Uso
 
+- **Modo Escuro**: Clique no botão **🌙 Escuro** no rodapé do menu lateral para ativar o tema escuro. A preferência é salva automaticamente e permanece ativa nas próximas sessões. Para voltar ao tema claro, clique em **☀️ Claro**.
 - **Saída Segura**: Sempre utilize o botão **"Sair"** no menu lateral ao finalizar seu trabalho, especialmente em computadores compartilhados.
 - **Estoque Mínimo**: Configure bem o "Estoque Mínimo" de cada produto para que o sistema possa te avisar com antecedência quando for hora de comprar mais.
 - **Busca por SKU**: Use o leitor de código de barras no campo de busca para encontrar produtos rapidamente (se configurado com o SKU correto).
