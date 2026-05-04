@@ -118,13 +118,13 @@ export default function ProdutosPage() {
                         placeholder="Buscar por nome, SKU ou categoria..."
                         value={busca}
                         onChange={(e) => setBusca(e.target.value)}
-                        className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md text-sm
-              focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+                        className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-dark-border dark:bg-dark-input dark:text-dark-text rounded-md text-sm
+              focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors"
                     />
                 </div>
             </div>
 
-            <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+            <div className="bg-white dark:bg-dark-card rounded-lg border border-gray-200 dark:border-dark-border overflow-hidden transition-colors">
                 {loading ? (
                     <div className="p-8 text-center text-gray-500">Carregando...</div>
                 ) : produtosFiltrados.length === 0 ? (
@@ -134,27 +134,27 @@ export default function ProdutosPage() {
                 ) : (
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm">
-                            <thead className="bg-gray-50 border-b border-gray-200">
+                            <thead className="bg-gray-50 dark:bg-dark-input border-b border-gray-200 dark:border-dark-border">
                                 <tr>
-                                    <th className="text-left px-4 py-3 font-medium text-gray-600">Produto</th>
-                                    <th className="text-left px-4 py-3 font-medium text-gray-600">SKU</th>
-                                    <th className="text-left px-4 py-3 font-medium text-gray-600">Categoria</th>
-                                    <th className="text-right px-4 py-3 font-medium text-gray-600">Estoque</th>
-                                    <th className="text-right px-4 py-3 font-medium text-gray-600">Preço</th>
-                                    <th className="text-center px-4 py-3 font-medium text-gray-600">Status</th>
+                                    <th className="text-left px-4 py-3 font-medium text-gray-600 dark:text-dark-text-secondary">Produto</th>
+                                    <th className="text-left px-4 py-3 font-medium text-gray-600 dark:text-dark-text-secondary">SKU</th>
+                                    <th className="text-left px-4 py-3 font-medium text-gray-600 dark:text-dark-text-secondary">Categoria</th>
+                                    <th className="text-right px-4 py-3 font-medium text-gray-600 dark:text-dark-text-secondary">Estoque</th>
+                                    <th className="text-right px-4 py-3 font-medium text-gray-600 dark:text-dark-text-secondary">Preço</th>
+                                    <th className="text-center px-4 py-3 font-medium text-gray-600 dark:text-dark-text-secondary">Status</th>
                                     {(!mounted || isGerente) && (
-                                        <th className="text-center px-4 py-3 font-medium text-gray-600">Ações</th>
+                                        <th className="text-center px-4 py-3 font-medium text-gray-600 dark:text-dark-text-secondary">Ações</th>
                                     )}
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-gray-100">
+                            <tbody className="divide-y divide-gray-100 dark:divide-dark-border">
                                 {produtosFiltrados.map((produto) => {
                                     const estoqueBaixo = produto.quantidade < produto.estoqueMinimo;
                                     return (
-                                        <tr key={produto.id} className="hover:bg-gray-50">
+                                        <tr key={produto.id} className="hover:bg-gray-50 dark:hover:bg-dark-input">
                                             <td className="px-4 py-3">
                                                 <div className="flex items-center gap-2">
-                                                    <span className="font-medium text-gray-900">{produto.nome}</span>
+                                                    <span className="font-medium text-gray-900 dark:text-dark-text">{produto.nome}</span>
                                                     {estoqueBaixo && (
                                                         <span title="Estoque abaixo do mínimo">
                                                             <AlertTriangle className="w-4 h-4 text-danger-500" />
@@ -162,15 +162,15 @@ export default function ProdutosPage() {
                                                     )}
                                                 </div>
                                             </td>
-                                            <td className="px-4 py-3 text-gray-600">{produto.sku}</td>
-                                            <td className="px-4 py-3 text-gray-600">{produto.categoria}</td>
+                                            <td className="px-4 py-3 text-gray-600 dark:text-dark-text-secondary">{produto.sku}</td>
+                                            <td className="px-4 py-3 text-gray-600 dark:text-dark-text-secondary">{produto.categoria}</td>
                                             <td className="px-4 py-3 text-right">
-                                                <span className={`font-medium ${estoqueBaixo ? "text-danger-600" : "text-gray-900"}`}>
+                                                <span className={`font-medium ${estoqueBaixo ? "text-danger-600" : "text-gray-900 dark:text-dark-text"}`}>
                                                     {produto.quantidade}
                                                 </span>
                                                 <span className="text-gray-400 text-xs ml-1">/ mín {produto.estoqueMinimo}</span>
                                             </td>
-                                            <td className="px-4 py-3 text-right text-gray-900">
+                                            <td className="px-4 py-3 text-right text-gray-900 dark:text-dark-text">
                                                 R$ {produto.preco.toFixed(2)}
                                             </td>
                                             <td className="px-4 py-3 text-center">

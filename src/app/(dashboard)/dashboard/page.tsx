@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Header from "@/components/header";
+import { useTheme } from "@/components/theme-provider";
 import {
     Package,
     AlertTriangle,
@@ -10,6 +11,19 @@ import {
     ArrowDown,
     ArrowUp,
 } from "lucide-react";
+import {
+    BarChart,
+    Bar,
+    XAxis,
+    YAxis,
+    CartesianGrid,
+    Tooltip,
+    Legend,
+    ResponsiveContainer,
+    PieChart,
+    Pie,
+    Cell,
+} from "recharts";
 
 interface DashboardData {
     totalProdutos: number;
@@ -31,11 +45,23 @@ interface DashboardData {
         quantidade: number;
         estoqueMinimo: number;
     }>;
+    categoriasChart: Array<{ nome: string; valor: number }>;
+    movimentacoes7diasChart: Array<{ dia: string; entradas: number; saidas: number }>;
 }
+
+const PIE_COLORS = [
+    "oklch(0.55 0.2 250)",   // primary
+    "oklch(0.52 0.16 150)",  // success
+    "oklch(0.65 0.15 85)",   // warning
+    "oklch(0.52 0.2 25)",    // danger
+    "oklch(0.55 0.15 300)",  // purple
+    "oklch(0.6 0.15 200)",   // teal
+];
 
 export default function DashboardPage() {
     const [data, setData] = useState<DashboardData | null>(null);
     const [loading, setLoading] = useState(true);
+    const { theme } = useTheme();
 
     useEffect(() => {
         fetch("/api/dashboard")
@@ -48,7 +74,7 @@ export default function DashboardPage() {
     if (loading) {
         return (
             <div className="flex items-center justify-center h-64">
-                <p className="text-gray-500">Carregando...</p>
+                <p className="text-gray-500 dark:text-dark-text-secondary">Carregando...</p>
             </div>
         );
     }
@@ -56,10 +82,16 @@ export default function DashboardPage() {
     if (!data) {
         return (
             <div className="flex items-center justify-center h-64">
-                <p className="text-gray-500">Erro ao carregar dados</p>
+                <p className="text-gray-500 dark:text-dark-text-secondary">Erro ao carregar dados</p>
             </div>
         );
     }
+
+    const isDark = theme === "dark";
+    const textColor = isDark ? "oklch(0.92 0 0)" : "oklch(0.45 0 0)";
+    const gridColor = isDark ? "oklch(0.28 0.005 260)" : "oklch(0.92 0 0)";
+    const tooltipBg = isDark ? "oklch(0.2 0.005 260)" : "#fff";
+    const tooltipBorder = isDark ? "oklch(0.28 0.005 260)" : "oklch(0.92 0 0)";
 
     const cards = [
         {
@@ -99,12 +131,12 @@ export default function DashboardPage() {
                 {cards.map((card) => (
                     <div
                         key={card.label}
-                        className="bg-white rounded-lg border border-gray-200 p-5"
+                        className="bg-white dark:bg-dark-card rounded-lg border border-gray-200 dark:border-dark-border p-5 transition-colors"
                     >
                         <div className="flex items-center justify-between">
                             <div>
-                                <p className="text-sm text-gray-500">{card.label}</p>
-                                <p className="text-2xl font-bold text-gray-900 mt-1">
+                                <p className="text-sm text-gray-500 dark:text-dark-text-secondary">{card.label}</p>
+                                <p className="text-2xl font-bold text-gray-900 dark:text-dark-text mt-1">
                                     {card.valor}
                                 </p>
                             </div>
@@ -116,11 +148,85 @@ export default function DashboardPage() {
                 ))}
             </div>
 
+            {/* Gráficos */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                {/* Gráfico de Barras — Movimentações 7 dias */}
+                <div className="bg-white dark:bg-dark-card rounded-lg border border-gray-200 dark:border-dark-border transition-colors">
+                    <div className="px-5 py-4 border-b border-gray-200 dark:border-dark-border">
+                        <h2 className="text-base font-semibold text-gray-900 dark:text-dark-text">
+                            Movimentações — Últimos 7 Dias
+                        </h2>
+                    </div>
+                    <div className="p-5">
+                        <ResponsiveContainer width="100%" height={280}>
+                            <BarChart data={data.movimentacoes7diasChart} barGap={4}>
+                                <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
+                                <XAxis dataKey="dia" tick={{ fill: textColor, fontSize: 12 }} />
+                                <YAxis tick={{ fill: textColor, fontSize: 12 }} allowDecimals={false} />
+                                <Tooltip
+                                    contentStyle={{
+                                        backgroundColor: tooltipBg,
+                                        border: `1px solid ${tooltipBorder}`,
+                                        borderRadius: "8px",
+                                        color: textColor,
+                                    }}
+                                />
+                                <Legend wrapperStyle={{ color: textColor, fontSize: 13 }} />
+                                <Bar dataKey="entradas" name="Entradas" fill="oklch(0.52 0.16 150)" radius={[4, 4, 0, 0]} />
+                                <Bar dataKey="saidas" name="Saídas" fill="oklch(0.52 0.2 25)" radius={[4, 4, 0, 0]} />
+                            </BarChart>
+                        </ResponsiveContainer>
+                    </div>
+                </div>
+
+                {/* Gráfico de Pizza — Produtos por Categoria */}
+                <div className="bg-white dark:bg-dark-card rounded-lg border border-gray-200 dark:border-dark-border transition-colors">
+                    <div className="px-5 py-4 border-b border-gray-200 dark:border-dark-border">
+                        <h2 className="text-base font-semibold text-gray-900 dark:text-dark-text">
+                            Produtos por Categoria
+                        </h2>
+                    </div>
+                    <div className="p-5 flex items-center justify-center">
+                        {data.categoriasChart.length === 0 ? (
+                            <p className="text-sm text-gray-400 text-center py-4">Sem dados</p>
+                        ) : (
+                            <ResponsiveContainer width="100%" height={280}>
+                                <PieChart>
+                                    <Pie
+                                        data={data.categoriasChart}
+                                        dataKey="valor"
+                                        nameKey="nome"
+                                        cx="50%"
+                                        cy="50%"
+                                        innerRadius={60}
+                                        outerRadius={100}
+                                        paddingAngle={3}
+                                        label={((entry: { nome: string; valor: number }) => `${entry.nome} (${entry.valor})`) as unknown as boolean}
+                                    >
+                                        {data.categoriasChart.map((_, index) => (
+                                            <Cell key={`cell-${index}`} fill={PIE_COLORS[index % PIE_COLORS.length]} />
+                                        ))}
+                                    </Pie>
+                                    <Tooltip
+                                        contentStyle={{
+                                            backgroundColor: tooltipBg,
+                                            border: `1px solid ${tooltipBorder}`,
+                                            borderRadius: "8px",
+                                            color: textColor,
+                                        }}
+                                    />
+                                </PieChart>
+                            </ResponsiveContainer>
+                        )}
+                    </div>
+                </div>
+            </div>
+
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* Movimentações recentes */}
-                <div className="bg-white rounded-lg border border-gray-200">
-                    <div className="px-5 py-4 border-b border-gray-200">
-                        <h2 className="text-base font-semibold text-gray-900">
+                <div className="bg-white dark:bg-dark-card rounded-lg border border-gray-200 dark:border-dark-border transition-colors">
+                    <div className="px-5 py-4 border-b border-gray-200 dark:border-dark-border">
+                        <h2 className="text-base font-semibold text-gray-900 dark:text-dark-text">
                             Movimentações Recentes
                         </h2>
                     </div>
@@ -134,7 +240,7 @@ export default function DashboardPage() {
                                 {data.movimentacoesRecentes.map((mov) => (
                                     <div
                                         key={mov.id}
-                                        className="flex items-center justify-between py-2 border-b border-gray-100 last:border-0"
+                                        className="flex items-center justify-between py-2 border-b border-gray-100 dark:border-dark-border last:border-0"
                                     >
                                         <div className="flex items-center gap-3">
                                             <div
@@ -150,10 +256,10 @@ export default function DashboardPage() {
                                                 )}
                                             </div>
                                             <div>
-                                                <p className="text-sm font-medium text-gray-900">
+                                                <p className="text-sm font-medium text-gray-900 dark:text-dark-text">
                                                     {mov.produto.nome}
                                                 </p>
-                                                <p className="text-xs text-gray-500">
+                                                <p className="text-xs text-gray-500 dark:text-dark-text-secondary">
                                                     {mov.usuario.nome} •{" "}
                                                     {new Date(mov.criadoEm).toLocaleDateString("pt-BR")}
                                                 </p>
@@ -176,9 +282,9 @@ export default function DashboardPage() {
                 </div>
 
                 {/* Alertas de estoque baixo */}
-                <div className="bg-white rounded-lg border border-gray-200">
-                    <div className="px-5 py-4 border-b border-gray-200">
-                        <h2 className="text-base font-semibold text-gray-900">
+                <div className="bg-white dark:bg-dark-card rounded-lg border border-gray-200 dark:border-dark-border transition-colors">
+                    <div className="px-5 py-4 border-b border-gray-200 dark:border-dark-border">
+                        <h2 className="text-base font-semibold text-gray-900 dark:text-dark-text">
                             Alertas de Estoque Baixo
                         </h2>
                     </div>
@@ -192,13 +298,13 @@ export default function DashboardPage() {
                                 {data.alertas.map((prod) => (
                                     <div
                                         key={prod.id}
-                                        className="flex items-center justify-between py-2 border-b border-gray-100 last:border-0"
+                                        className="flex items-center justify-between py-2 border-b border-gray-100 dark:border-dark-border last:border-0"
                                     >
                                         <div>
-                                            <p className="text-sm font-medium text-gray-900">
+                                            <p className="text-sm font-medium text-gray-900 dark:text-dark-text">
                                                 {prod.nome}
                                             </p>
-                                            <p className="text-xs text-gray-500">{prod.sku}</p>
+                                            <p className="text-xs text-gray-500 dark:text-dark-text-secondary">{prod.sku}</p>
                                         </div>
                                         <div className="text-right">
                                             <p className="text-sm font-medium text-danger-600">

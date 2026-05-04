@@ -58,8 +58,8 @@ export default function MovimentacoesPage() {
                 <select
                     value={filtroTipo}
                     onChange={(e) => setFiltroTipo(e.target.value)}
-                    className="px-3 py-2 border border-gray-300 rounded-md text-sm
-            focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+                    className="px-3 py-2 border border-gray-300 dark:border-dark-border dark:bg-dark-input dark:text-dark-text rounded-md text-sm
+            focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors"
                 >
                     <option value="">Todos os tipos</option>
                     <option value="ENTRADA">Entradas</option>
@@ -68,9 +68,9 @@ export default function MovimentacoesPage() {
             </div>
 
             {/* Tabela */}
-            <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+            <div className="bg-white dark:bg-dark-card rounded-lg border border-gray-200 dark:border-dark-border overflow-hidden transition-colors">
                 {loading ? (
-                    <div className="p-8 text-center text-gray-500">Carregando...</div>
+                    <div className="p-8 text-center text-gray-500 dark:text-dark-text-secondary">Carregando...</div>
                 ) : movimentacoes.length === 0 ? (
                     <div className="p-8 text-center text-gray-400">
                         Nenhuma movimentação registrada
@@ -78,19 +78,19 @@ export default function MovimentacoesPage() {
                 ) : (
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm">
-                            <thead className="bg-gray-50 border-b border-gray-200">
+                            <thead className="bg-gray-50 dark:bg-dark-input border-b border-gray-200 dark:border-dark-border">
                                 <tr>
-                                    <th className="text-left px-4 py-3 font-medium text-gray-600">Tipo</th>
-                                    <th className="text-left px-4 py-3 font-medium text-gray-600">Produto</th>
-                                    <th className="text-right px-4 py-3 font-medium text-gray-600">Quantidade</th>
-                                    <th className="text-left px-4 py-3 font-medium text-gray-600">Responsável</th>
-                                    <th className="text-left px-4 py-3 font-medium text-gray-600">Observação</th>
-                                    <th className="text-left px-4 py-3 font-medium text-gray-600">Data/Hora</th>
+                                    <th className="text-left px-4 py-3 font-medium text-gray-600 dark:text-dark-text-secondary">Tipo</th>
+                                    <th className="text-left px-4 py-3 font-medium text-gray-600 dark:text-dark-text-secondary">Produto</th>
+                                    <th className="text-right px-4 py-3 font-medium text-gray-600 dark:text-dark-text-secondary">Quantidade</th>
+                                    <th className="text-left px-4 py-3 font-medium text-gray-600 dark:text-dark-text-secondary">Responsável</th>
+                                    <th className="text-left px-4 py-3 font-medium text-gray-600 dark:text-dark-text-secondary">Observação</th>
+                                    <th className="text-left px-4 py-3 font-medium text-gray-600 dark:text-dark-text-secondary">Data/Hora</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-gray-100">
+                            <tbody className="divide-y divide-gray-100 dark:divide-dark-border">
                                 {movimentacoes.map((mov) => (
-                                    <tr key={mov.id} className="hover:bg-gray-50">
+                                    <tr key={mov.id} className="hover:bg-gray-50 dark:hover:bg-dark-input">
                                         <td className="px-4 py-3">
                                             <div className="flex items-center gap-2">
                                                 <div
@@ -117,18 +117,18 @@ export default function MovimentacoesPage() {
                                         </td>
                                         <td className="px-4 py-3">
                                             <div>
-                                                <p className="font-medium text-gray-900">{mov.produto.nome}</p>
-                                                <p className="text-xs text-gray-500">{mov.produto.sku}</p>
+                                                <p className="font-medium text-gray-900 dark:text-dark-text">{mov.produto.nome}</p>
+                                                <p className="text-xs text-gray-500 dark:text-dark-text-secondary">{mov.produto.sku}</p>
                                             </div>
                                         </td>
-                                        <td className="px-4 py-3 text-right font-medium text-gray-900">
+                                        <td className="px-4 py-3 text-right font-medium text-gray-900 dark:text-dark-text">
                                             {mov.quantidade}
                                         </td>
-                                        <td className="px-4 py-3 text-gray-600">{mov.usuario.nome}</td>
-                                        <td className="px-4 py-3 text-gray-500 max-w-xs truncate">
+                                        <td className="px-4 py-3 text-gray-600 dark:text-dark-text-secondary">{mov.usuario.nome}</td>
+                                        <td className="px-4 py-3 text-gray-500 dark:text-dark-text-secondary max-w-xs truncate">
                                             {mov.observacao || "—"}
                                         </td>
-                                        <td className="px-4 py-3 text-gray-600 text-xs">
+                                        <td className="px-4 py-3 text-gray-600 dark:text-dark-text-secondary text-xs">
                                             {new Date(mov.criadoEm).toLocaleString("pt-BR")}
                                         </td>
                                     </tr>

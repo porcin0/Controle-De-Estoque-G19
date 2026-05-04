@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { useTheme } from "@/components/theme-provider";
 import {
     LayoutDashboard,
     Package,
@@ -13,6 +14,8 @@ import {
     FileText,
     Shield,
     LogOut,
+    Sun,
+    Moon,
 } from "lucide-react";
 
 const allLinks = [
@@ -27,6 +30,7 @@ const allLinks = [
 export default function Sidebar() {
     const pathname = usePathname();
     const router = useRouter();
+    const { theme, toggleTheme } = useTheme();
     const [nomeUsuario, setNomeUsuario] = useState("");
     const [userRole, setUserRole] = useState("");
     const [mounted, setMounted] = useState(false);
@@ -93,14 +97,29 @@ export default function Sidebar() {
                 {nomeUsuario && (
                     <p className="px-3 text-xs text-gray-400 truncate">{nomeUsuario}</p>
                 )}
-                <button
-                    onClick={handleLogout}
-                    className="flex items-center gap-3 w-full px-3 py-2 rounded-md text-sm text-gray-400 
+                <div className="flex items-center gap-1">
+                    <button
+                        onClick={toggleTheme}
+                        className="flex items-center gap-3 flex-1 px-3 py-2 rounded-md text-sm text-gray-400
             hover:bg-gray-800 hover:text-white transition-colors"
-                >
-                    <LogOut className="w-4 h-4" />
-                    Sair
-                </button>
+                        title={theme === "light" ? "Modo escuro" : "Modo claro"}
+                    >
+                        {theme === "light" ? (
+                            <Moon className="w-4 h-4" />
+                        ) : (
+                            <Sun className="w-4 h-4" />
+                        )}
+                        {theme === "light" ? "Escuro" : "Claro"}
+                    </button>
+                    <button
+                        onClick={handleLogout}
+                        className="flex items-center gap-3 flex-1 px-3 py-2 rounded-md text-sm text-gray-400
+            hover:bg-gray-800 hover:text-white transition-colors"
+                    >
+                        <LogOut className="w-4 h-4" />
+                        Sair
+                    </button>
+                </div>
             </div>
         </aside>
     );

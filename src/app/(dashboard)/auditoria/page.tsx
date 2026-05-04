@@ -70,7 +70,7 @@ export default function AuditoriaPage() {
         <>
             <Header titulo="Auditoria" subtitulo="Registro de ações realizadas no sistema" />
 
-            <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+            <div className="bg-white dark:bg-dark-card rounded-lg border border-gray-200 dark:border-dark-border overflow-hidden transition-colors">
                 {loading ? (
                     <div className="p-8 text-center text-gray-500">Carregando...</div>
                 ) : logs.length === 0 ? (
@@ -81,19 +81,19 @@ export default function AuditoriaPage() {
                     <>
                         <div className="overflow-x-auto">
                             <table className="w-full text-sm">
-                                <thead className="bg-gray-50 border-b border-gray-200">
+                                <thead className="bg-gray-50 dark:bg-dark-input border-b border-gray-200 dark:border-dark-border">
                                     <tr>
-                                        <th className="text-left px-4 py-3 font-medium text-gray-600">Data/Hora</th>
-                                        <th className="text-left px-4 py-3 font-medium text-gray-600">Ação</th>
-                                        <th className="text-left px-4 py-3 font-medium text-gray-600">Entidade</th>
-                                        <th className="text-left px-4 py-3 font-medium text-gray-600">Detalhes</th>
-                                        <th className="text-left px-4 py-3 font-medium text-gray-600">Usuário</th>
+                                        <th className="text-left px-4 py-3 font-medium text-gray-600 dark:text-dark-text-secondary">Data/Hora</th>
+                                        <th className="text-left px-4 py-3 font-medium text-gray-600 dark:text-dark-text-secondary">Ação</th>
+                                        <th className="text-left px-4 py-3 font-medium text-gray-600 dark:text-dark-text-secondary">Entidade</th>
+                                        <th className="text-left px-4 py-3 font-medium text-gray-600 dark:text-dark-text-secondary">Detalhes</th>
+                                        <th className="text-left px-4 py-3 font-medium text-gray-600 dark:text-dark-text-secondary">Usuário</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-gray-100">
+                                <tbody className="divide-y divide-gray-100 dark:divide-dark-border">
                                     {logs.map((log) => (
-                                        <tr key={log.id} className="hover:bg-gray-50">
-                                            <td className="px-4 py-3 text-gray-600 text-xs whitespace-nowrap">
+                                        <tr key={log.id} className="hover:bg-gray-50 dark:hover:bg-dark-input">
+                                            <td className="px-4 py-3 text-gray-600 dark:text-dark-text-secondary text-xs whitespace-nowrap">
                                                 {new Date(log.criadoEm).toLocaleString("pt-BR")}
                                             </td>
                                             <td className="px-4 py-3">
@@ -104,13 +104,13 @@ export default function AuditoriaPage() {
                                                     {ACOES_LABEL[log.acao] || log.acao}
                                                 </span>
                                             </td>
-                                            <td className="px-4 py-3 text-gray-600 text-xs">{log.entidade}</td>
-                                            <td className="px-4 py-3 text-gray-600 text-xs max-w-xs truncate">
+                                            <td className="px-4 py-3 text-gray-600 dark:text-dark-text-secondary text-xs">{log.entidade}</td>
+                                            <td className="px-4 py-3 text-gray-600 dark:text-dark-text-secondary text-xs max-w-xs truncate">
                                                 {log.detalhes || "—"}
                                             </td>
                                             <td className="px-4 py-3">
                                                 <div>
-                                                    <p className="text-xs font-medium text-gray-900">{log.usuario.nome}</p>
+                                                    <p className="text-xs font-medium text-gray-900 dark:text-dark-text">{log.usuario.nome}</p>
                                                     <p className="text-xs text-gray-400">{log.usuario.email}</p>
                                                 </div>
                                             </td>
@@ -122,7 +122,7 @@ export default function AuditoriaPage() {
 
                         {/* Paginação */}
                         {totalPaginas > 1 && (
-                            <div className="flex items-center justify-between px-4 py-3 border-t border-gray-200">
+                            <div className="flex items-center justify-between px-4 py-3 border-t border-gray-200 dark:border-dark-border">
                                 <p className="text-xs text-gray-500">
                                     Página {pagina} de {totalPaginas}
                                 </p>

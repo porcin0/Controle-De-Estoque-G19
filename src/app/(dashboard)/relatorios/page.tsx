@@ -101,19 +101,19 @@ export default function RelatoriosPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl">
                 {/* Card Produtos */}
-                <div className="bg-white rounded-lg border border-gray-200 p-6">
+                <div className="bg-white dark:bg-dark-card rounded-lg border border-gray-200 dark:border-dark-border p-6 transition-colors">
                     <div className="flex items-center gap-3 mb-4">
                         <div className="p-2.5 bg-primary-50 text-primary-600 rounded-lg">
                             <FileText className="w-5 h-5" />
                         </div>
                         <div>
-                            <h2 className="text-base font-semibold text-gray-900">Produtos</h2>
-                            <p className="text-xs text-gray-500">
+                            <h2 className="text-base font-semibold text-gray-900 dark:text-dark-text">Produtos</h2>
+                            <p className="text-xs text-gray-500 dark:text-dark-text-secondary">
                                 Lista completa de produtos cadastrados
                             </p>
                         </div>
                     </div>
-                    <p className="text-sm text-gray-600 mb-4">
+                    <p className="text-sm text-gray-600 dark:text-dark-text-secondary mb-4">
                         Exporta nome, SKU, categoria, quantidade em estoque, estoque mínimo,
                         preço e status de todos os produtos.
                     </p>
@@ -130,19 +130,19 @@ export default function RelatoriosPage() {
 
                 {/* Card Movimentações — apenas para gerente */}
                 {(!mounted || isGerente) && (
-                    <div className="bg-white rounded-lg border border-gray-200 p-6">
+                    <div className="bg-white dark:bg-dark-card rounded-lg border border-gray-200 dark:border-dark-border p-6 transition-colors">
                         <div className="flex items-center gap-3 mb-4">
                             <div className="p-2.5 bg-warning-50 text-warning-600 rounded-lg">
                                 <ArrowLeftRight className="w-5 h-5" />
                             </div>
                             <div>
-                                <h2 className="text-base font-semibold text-gray-900">Movimentações</h2>
-                                <p className="text-xs text-gray-500">
+                                <h2 className="text-base font-semibold text-gray-900 dark:text-dark-text">Movimentações</h2>
+                                <p className="text-xs text-gray-500 dark:text-dark-text-secondary">
                                     Histórico completo de entradas e saídas
                                 </p>
                             </div>
                         </div>
-                        <p className="text-sm text-gray-600 mb-4">
+                        <p className="text-sm text-gray-600 dark:text-dark-text-secondary mb-4">
                             Exporta data, tipo, produto, quantidade, responsável e observação
                             de todas as movimentações.
                         </p>

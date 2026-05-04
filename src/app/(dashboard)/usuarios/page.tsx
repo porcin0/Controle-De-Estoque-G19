@@ -66,7 +66,7 @@ export default function UsuariosPage() {
                 </Link>
             </Header>
 
-            <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+            <div className="bg-white dark:bg-dark-card rounded-lg border border-gray-200 dark:border-dark-border overflow-hidden transition-colors">
                 {loading ? (
                     <div className="p-8 text-center text-gray-500">Carregando...</div>
                 ) : usuarios.length === 0 ? (
@@ -76,21 +76,21 @@ export default function UsuariosPage() {
                 ) : (
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm">
-                            <thead className="bg-gray-50 border-b border-gray-200">
+                            <thead className="bg-gray-50 dark:bg-dark-input border-b border-gray-200 dark:border-dark-border">
                                 <tr>
-                                    <th className="text-left px-4 py-3 font-medium text-gray-600">Nome</th>
-                                    <th className="text-left px-4 py-3 font-medium text-gray-600">E-mail</th>
-                                    <th className="text-center px-4 py-3 font-medium text-gray-600">Perfil</th>
-                                    <th className="text-center px-4 py-3 font-medium text-gray-600">Status</th>
-                                    <th className="text-center px-4 py-3 font-medium text-gray-600">Criado em</th>
-                                    <th className="text-center px-4 py-3 font-medium text-gray-600">Ações</th>
+                                    <th className="text-left px-4 py-3 font-medium text-gray-600 dark:text-dark-text-secondary">Nome</th>
+                                    <th className="text-left px-4 py-3 font-medium text-gray-600 dark:text-dark-text-secondary">E-mail</th>
+                                    <th className="text-center px-4 py-3 font-medium text-gray-600 dark:text-dark-text-secondary">Perfil</th>
+                                    <th className="text-center px-4 py-3 font-medium text-gray-600 dark:text-dark-text-secondary">Status</th>
+                                    <th className="text-center px-4 py-3 font-medium text-gray-600 dark:text-dark-text-secondary">Criado em</th>
+                                    <th className="text-center px-4 py-3 font-medium text-gray-600 dark:text-dark-text-secondary">Ações</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-gray-100">
+                            <tbody className="divide-y divide-gray-100 dark:divide-dark-border">
                                 {usuarios.map((user) => (
-                                    <tr key={user.id} className="hover:bg-gray-50">
-                                        <td className="px-4 py-3 font-medium text-gray-900">{user.nome}</td>
-                                        <td className="px-4 py-3 text-gray-600">{user.email}</td>
+                                    <tr key={user.id} className="hover:bg-gray-50 dark:hover:bg-dark-input">
+                                        <td className="px-4 py-3 font-medium text-gray-900 dark:text-dark-text">{user.nome}</td>
+                                        <td className="px-4 py-3 text-gray-600 dark:text-dark-text-secondary">{user.email}</td>
                                         <td className="px-4 py-3 text-center">
                                             <span
                                                 className={`inline-block px-2 py-0.5 rounded-full text-xs font-medium ${user.role === "ADMIN"
@@ -111,7 +111,7 @@ export default function UsuariosPage() {
                                                 {user.ativo ? "Ativo" : "Inativo"}
                                             </span>
                                         </td>
-                                        <td className="px-4 py-3 text-center text-gray-500 text-xs">
+                                        <td className="px-4 py-3 text-center text-gray-500 dark:text-dark-text-secondary text-xs">
                                             {new Date(user.criadoEm).toLocaleDateString("pt-BR")}
                                         </td>
                                         <td className="px-4 py-3 text-center">
