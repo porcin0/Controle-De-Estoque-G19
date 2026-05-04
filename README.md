@@ -9,8 +9,20 @@ Sistema web de controle de estoque para comércio, desenvolvido como projeto aca
 - **Tailwind CSS v4**
 - **Prisma ORM**
 - **PostgreSQL**
+- **Recharts** (gráficos interativos)
 - **bcryptjs** (hash de senha)
 - **lucide-react** (ícones)
+
+## Funcionalidades
+
+- **Dashboard** com cards de resumo e gráficos interativos (movimentações dos últimos 7 dias e distribuição por categoria)
+- **CRUD de Produtos** com busca, filtros e alertas de estoque baixo
+- **Movimentações** de entrada e saída de estoque
+- **Gestão de Usuários** (apenas para perfil Gerente)
+- **Relatórios** com exportação em CSV
+- **Auditoria** com log de todas as ações do sistema
+- **RBAC** com dois perfis: Gerente (acesso total) e Operacional (acesso restrito)
+- **Modo Escuro** com toggle persistente na sidebar
 
 ## Pré-requisitos
 
@@ -22,7 +34,7 @@ Sistema web de controle de estoque para comércio, desenvolvido como projeto aca
 
 ```bash
 # Clonar o repositório
-git clone <url-do-repositorio>
+git clone https://github.com/porcin0/Estoque-Mais.git
 cd Estoque+
 
 # Instalar dependências
@@ -67,7 +79,7 @@ Acesse `http://localhost:3000/login`.
 src/
 ├── app/
 │   ├── (dashboard)/     # páginas protegidas (layout com sidebar)
-│   │   ├── page.tsx     # dashboard
+│   │   ├── page.tsx     # dashboard com gráficos
 │   │   ├── produtos/    # CRUD de produtos
 │   │   ├── movimentacoes/ # entrada/saída de estoque
 │   │   ├── usuarios/    # gestão de usuários (admin)
@@ -75,7 +87,7 @@ src/
 │   │   └── auditoria/   # logs de auditoria
 │   ├── login/           # página de login
 │   └── api/             # rotas da API REST
-├── components/          # sidebar, header
+├── components/          # sidebar, header, theme-provider
 ├── lib/                 # prisma, auth (JWT), audit
 └── middleware.ts        # proteção de rotas
 prisma/
@@ -95,6 +107,12 @@ Após o deploy, rode as migrations e o seed contra o banco de produção:
 DATABASE_URL="url-do-banco-de-producao" npx prisma db push
 DATABASE_URL="url-do-banco-de-producao" npm run db:seed
 ```
+
+## Versionamento
+
+| Tag    | Descrição |
+|--------|-----------|
+| `v2.0` | Dark Mode + Gráficos no Dashboard |
 
 ## Documentação
 
